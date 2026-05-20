@@ -130,7 +130,7 @@ export function MiniAppGame() {
                   <Cpu className="size-5" />
                 </span>
                 <span>
-                  <span className="block text-sm text-white">{chip.name} · Lv {count}</span>
+                  <span className="block text-sm text-white">{chip.name} / Lv {count}</span>
                   <span className="text-xs text-slate-500">+{chip.yieldPerHour}/h</span>
                 </span>
                 <span className="font-mono text-sm text-teal-100">{price.toLocaleString()}</span>

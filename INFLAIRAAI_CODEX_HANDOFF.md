@@ -317,7 +317,15 @@ Recommended order for the next Codex:
 
 ## Design Direction
 
-Keep it sharper than generic AI-generated crypto landing pages:
+IMPORTANT: The current landing design is not approved by the user.
+
+The user explicitly disliked the landing design and wants another Codex to redesign it. Treat the current `/` page as a temporary placeholder, not the desired visual direction.
+
+The next Codex should redesign the landing from scratch while keeping the InflairaAI product direction and `/app` mini app logic.
+
+Avoid reusing the previous dark Web3 dashboard style and avoid simply tweaking colors. The user wants a clearly different design system, composition, colors, typography, and visual identity.
+
+Design constraints for the next pass:
 
 - Avoid pill-badge overload
 - Avoid fake partner logos
@@ -325,6 +333,18 @@ Keep it sharper than generic AI-generated crypto landing pages:
 - Prefer dashboard/game surfaces over decorative marketing sections
 - Use compact mobile-first UI for the mini app
 - Make `/app` feel native inside Telegram
+- Make the landing feel like a consumer Telegram game launch, not a B2B SaaS or protocol page
+- It is acceptable to fully replace `src/app/page.tsx` and most landing CSS
+- Keep clear token disclaimers, but make them feel natural and not fear-driven
+
+Suggested redesign directions:
+
+1. Bright mobile-game launch page with a large phone mockup and animated AIRA core.
+2. More playful Telegram-native style inspired by game launch/event pages.
+3. Premium arcade/anime-inspired identity with custom chip cards and leaderboard visuals.
+4. Avoid the current blocky yellow/orange version if it still feels too rough.
+
+Do not spend time preserving the current landing layout. Replace it if needed.
 
 ## Important Files
 

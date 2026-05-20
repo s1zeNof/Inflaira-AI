@@ -1,178 +1,195 @@
-import { ArrowRight, Bot, Coins, Gem, Layers3, ShieldCheck, Sparkles, Trophy } from "lucide-react";
+import { ArrowRight, ChartNoAxesColumnIncreasing, Coins, Cpu, Gem, Pickaxe, ShieldCheck, Trophy, Users } from "lucide-react";
 import { tokenPlan } from "@/lib/game-economy";
+
+const chipCards = [
+  ["Nano Core", "+18/h", "bg-[#ffef7a]"],
+  ["Pulse Array", "+145/h", "bg-[#9effc9]"],
+  ["Neural Rig", "+820/h", "bg-[#ff9ecb]"],
+];
 
 const features = [
   {
-    icon: Sparkles,
-    title: "Tap-to-earn loop",
-    text: "Fast Telegram gameplay with energy, streaks, boosts, squads, and daily upgrade decisions.",
+    icon: Pickaxe,
+    title: "Tap, mine, upgrade",
+    text: "A fast Telegram loop with energy, combos, chip upgrades, and passive AIRA production.",
   },
   {
-    icon: Gem,
-    title: "Chip economy",
-    text: "Players buy neural chips with in-game AIRA to increase passive production and compete for allocation.",
+    icon: Users,
+    title: "Squads drive growth",
+    text: "Invite friends, build mining squads, unlock shared boosts, and push leaderboards every season.",
   },
   {
     icon: Coins,
-    title: "TON token path",
-    text: "AIRA starts as game points, then eligible balances can claim a real TON Jetton from a fixed reward pool.",
+    title: "Token path on TON",
+    text: "Points stay off-chain until snapshot. Eligible users later claim AIRA Jetton from a reward pool.",
   },
 ];
 
 const launchPlan = [
-  ["Week 1", "Mini App beta", "Tap loop, chips, referrals, squads, leaderboards, Telegram launch funnel."],
-  ["Week 2", "Anti-bot + seasons", "Server balances, Telegram initData validation, rate limits, quests, snapshot rules."],
-  ["TGE", "AIRA Jetton", "Deploy Jetton, open claim, add AIRA/TON liquidity, publish tokenomics and vesting."],
+  ["01", "Launch Telegram beta", "Tap loop, chips, squads, referral links, and leaderboards."],
+  ["02", "Run season snapshot", "Server balances, bot filters, wallet connection, and eligibility rules."],
+  ["03", "Open token claim", "Deploy TON Jetton, publish allocation, add DEX liquidity, and launch claim page."],
 ];
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-hidden">
-      <div className="grid-mask pointer-events-none absolute inset-0" />
+    <main className="min-h-screen overflow-hidden bg-[#fff7df] text-[#15100a]">
+      <div className="grain-field pointer-events-none fixed inset-0 opacity-80" />
 
-      <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
+      <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
         <a href="#" className="flex items-center gap-3">
-          <span className="flex size-9 items-center justify-center border border-white/10 bg-white/[0.035] text-sm font-semibold text-teal-100">
+          <span className="flex size-10 rotate-[-5deg] items-center justify-center border-2 border-[#15100a] bg-[#ff7a45] text-sm font-black">
             IA
           </span>
-          <span className="font-medium text-white">InflairaAI</span>
+          <span className="text-lg font-black tracking-tight">InflairaAI</span>
         </a>
-        <nav className="hidden items-center gap-6 text-sm text-slate-400 md:flex">
-          <a className="transition hover:text-white" href="#game">Game</a>
-          <a className="transition hover:text-white" href="#token">Token path</a>
-          <a className="transition hover:text-white" href="#launch">Launch</a>
+        <nav className="hidden items-center gap-7 text-sm font-semibold md:flex">
+          <a className="hover:underline" href="#play">Play</a>
+          <a className="hover:underline" href="#token">Token</a>
+          <a className="hover:underline" href="#launch">Launch</a>
         </nav>
-        <a href="/app" className="inline-flex h-10 items-center gap-2 border border-white/10 px-4 text-sm text-slate-200 transition hover:border-teal-300/50 hover:text-white">
-          Open Mini App <ArrowRight className="size-4" />
+        <a href="/app" className="mini-shadow inline-flex h-11 items-center gap-2 border-2 border-[#15100a] bg-white px-4 text-sm font-black transition hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none">
+          Open App <ArrowRight className="size-4" />
         </a>
       </header>
 
-      <section className="relative z-10 mx-auto grid max-w-7xl gap-10 px-5 pb-14 pt-12 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:pb-24 lg:pt-20">
-        <div className="flex flex-col justify-center">
-          <p className="mb-5 text-sm uppercase tracking-[0.24em] text-slate-500">Telegram tap-to-own economy on TON</p>
-          <h1 className="max-w-4xl text-5xl font-semibold leading-[1.02] text-white sm:text-6xl lg:text-7xl">
-            Mine AI chips. Grow AIRA. Claim the real token.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            InflairaAI is a Telegram mini app where players build neural mining rigs, earn AIRA points, upgrade chips, invite squads, and compete for a future TON Jetton allocation.
+      <section className="relative z-10 mx-auto grid max-w-7xl gap-10 px-5 pb-16 pt-8 sm:px-8 lg:grid-cols-[1fr_0.92fr] lg:items-center lg:pb-24 lg:pt-16">
+        <div>
+          <p className="mb-5 w-fit border-2 border-[#15100a] bg-[#9effc9] px-3 py-2 text-xs font-black uppercase tracking-[0.18em]">
+            Telegram mining game on TON
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="/app" className="inline-flex h-12 items-center justify-center gap-2 bg-teal-300 px-5 text-sm font-semibold text-slate-950 transition hover:bg-teal-200">
-              Launch demo <ArrowRight className="size-4" />
+          <h1 className="max-w-4xl text-6xl font-black leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl">
+            Build chips. Mine AIRA. Rule the squad board.
+          </h1>
+          <p className="mt-7 max-w-2xl text-xl font-medium leading-8 text-[#4f4436]">
+            InflairaAI is a Telegram mini app where players tap the core, buy AI chips, grow passive production, invite squads, and compete for future AIRA token allocation.
+          </p>
+          <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+            <a href="/app" className="soft-shadow inline-flex h-14 items-center justify-center gap-2 border-2 border-[#15100a] bg-[#ff7a45] px-6 text-base font-black transition hover:translate-x-1 hover:translate-y-1 hover:shadow-none">
+              Play demo <ArrowRight className="size-5" />
             </a>
-            <a href="#token" className="inline-flex h-12 items-center justify-center border border-white/10 px-5 text-sm font-medium text-slate-200 transition hover:border-white/25 hover:text-white">
-              Token mechanics
+            <a href="#token" className="inline-flex h-14 items-center justify-center border-2 border-[#15100a] bg-[#fff7df] px-6 text-base font-black transition hover:bg-white">
+              How token works
             </a>
           </div>
-          <p className="mt-8 max-w-xl border-l border-white/15 pl-4 text-sm leading-6 text-slate-500">
-            Game points are not money. A real token launch requires a TON Jetton contract, reward pool, liquidity, anti-bot rules, and clear public tokenomics.
-          </p>
+          <div className="mt-10 grid max-w-2xl grid-cols-3 border-2 border-[#15100a] bg-white">
+            {[
+              ["Season pool", "120M"],
+              ["Chips sold", "48K"],
+              ["Squads", "7.8K"],
+            ].map(([label, value]) => (
+              <div key={label} className="border-r-2 border-[#15100a] p-4 last:border-r-0">
+                <p className="text-xs font-black uppercase text-[#7a6b5a]">{label}</p>
+                <p className="mt-2 font-mono text-3xl font-black">{value}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div id="game" className="grid gap-4">
-          <div className="border border-white/10 bg-white/[0.025] p-5">
-            <div className="grid grid-cols-3 gap-3">
-              {[
-                ["Season pool", "120M AIRA"],
-                ["Chips sold", "48,210"],
-                ["Squads", "7,804"],
-              ].map(([label, value]) => (
-                <div key={label} className="border border-white/10 bg-black/15 p-4">
-                  <p className="text-xs uppercase tracking-[0.14em] text-slate-500">{label}</p>
-                  <p className="mt-3 font-mono text-xl text-white">{value}</p>
+        <div id="play" className="relative">
+          <div className="absolute -right-6 -top-7 hidden rotate-6 border-2 border-[#15100a] bg-[#ffef7a] px-4 py-3 font-black lg:block">
+            +963 AIRA/h
+          </div>
+          <div className="soft-shadow border-2 border-[#15100a] bg-white p-4">
+            <div className="border-2 border-[#15100a] bg-[#15100a] p-3 text-white">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-xs uppercase tracking-[0.2em] text-[#ffef7a]">Neural Mining</p>
+                  <h2 className="mt-1 text-2xl font-black">AIRA Core</h2>
+                </div>
+                <Gem className="size-8 text-[#9effc9]" />
+              </div>
+              <div className="mt-5 flex justify-center">
+                <div className="flex size-56 items-center justify-center rounded-full border-4 border-[#ffef7a] bg-[#ff7a45]">
+                  <div className="flex size-40 items-center justify-center rounded-full border-4 border-[#15100a] bg-[#9effc9]">
+                    <Cpu className="size-20 text-[#15100a]" />
+                  </div>
+                </div>
+              </div>
+              <div className="mt-5 grid grid-cols-3 gap-2">
+                {["AIRA 12,500", "Energy 860", "Rank #18K"].map((item) => (
+                  <div key={item} className="border border-white/25 bg-white/10 p-2 text-center font-mono text-xs">
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="mt-4 grid gap-3">
+              {chipCards.map(([name, rate, color]) => (
+                <div key={name} className="grid grid-cols-[auto_1fr_auto] items-center gap-3 border-2 border-[#15100a] bg-[#fff7df] p-3">
+                  <span className={`flex size-10 items-center justify-center border-2 border-[#15100a] ${color}`}>
+                    <Cpu className="size-5" />
+                  </span>
+                  <span className="font-black">{name}</span>
+                  <span className="font-mono text-sm">{rate}</span>
                 </div>
               ))}
             </div>
-
-            <div className="mt-5 border border-white/10 bg-black/20 p-5">
-              <div className="flex items-center justify-between gap-5">
-                <div>
-                  <p className="text-xs uppercase tracking-[0.2em] text-slate-500">Core rig</p>
-                  <h2 className="mt-2 text-2xl font-semibold text-white">Neural Array Mk I</h2>
-                </div>
-                <Bot className="size-9 text-teal-100" />
-              </div>
-              <div className="mt-6 h-2 bg-white/10">
-                <div className="h-full w-[68%] bg-teal-300" />
-              </div>
-              <div className="mt-5 grid grid-cols-3 gap-3 text-sm">
-                <div>
-                  <p className="text-slate-500">Tap power</p>
-                  <p className="mt-1 font-mono text-white">x12</p>
-                </div>
-                <div>
-                  <p className="text-slate-500">Mining</p>
-                  <p className="mt-1 font-mono text-white">963/h</p>
-                </div>
-                <div>
-                  <p className="text-slate-500">Rank</p>
-                  <p className="mt-1 font-mono text-white">#18,420</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-3">
-            {features.map((feature) => (
-              <article key={feature.title} className="border border-white/10 bg-white/[0.025] p-4">
-                <feature.icon className="size-5 text-teal-200" />
-                <h3 className="mt-5 font-medium text-white">{feature.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-400">{feature.text}</p>
-              </article>
-            ))}
           </div>
         </div>
       </section>
 
-      <section id="token" className="relative z-10 border-y border-white/10 bg-white/[0.025]">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-8 lg:grid-cols-[0.72fr_1.28fr]">
-          <div>
-            <Layers3 className="size-7 text-teal-200" />
-            <h2 className="mt-5 text-3xl font-semibold text-white sm:text-4xl">How game AIRA becomes a real token</h2>
-            <p className="mt-5 leading-7 text-slate-300">
-              The game balance is off-chain for speed. The real token path starts only after snapshot, anti-bot filtering, Jetton deployment, and liquidity creation on a TON DEX.
-            </p>
-          </div>
-          <div className="grid gap-3">
-            {tokenPlan.map(([title, text], index) => (
-              <div key={title} className="grid grid-cols-[auto_1fr] gap-4 border border-white/10 bg-black/10 p-4">
-                <span className="font-mono text-sm text-teal-200">{String(index + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3 className="font-medium text-white">{title}</h3>
-                  <p className="mt-1 text-sm leading-6 text-slate-400">{text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+      <section className="relative z-10 border-y-2 border-[#15100a] bg-[#15100a] text-white">
+        <div className="mx-auto grid max-w-7xl gap-4 px-5 py-12 sm:px-8 lg:grid-cols-3">
+          {features.map((feature) => (
+            <article key={feature.title} className="border-2 border-white/20 bg-white/[0.06] p-5">
+              <feature.icon className="size-6 text-[#ffef7a]" />
+              <h2 className="mt-6 text-2xl font-black">{feature.title}</h2>
+              <p className="mt-3 leading-7 text-white/70">{feature.text}</p>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section id="launch" className="relative z-10 mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-8 lg:grid-cols-[0.72fr_1.28fr] lg:py-24">
+      <section id="token" className="relative z-10 mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-8 lg:grid-cols-[0.75fr_1.25fr] lg:py-24">
         <div>
-          <Trophy className="size-7 text-teal-200" />
-          <h2 className="mt-5 text-3xl font-semibold text-white sm:text-4xl">Launch fast, but do not fake the token.</h2>
-          <p className="mt-5 leading-7 text-slate-300">
-            The viral part can launch quickly. The token part must be transparent: fixed allocation, published conversion rules, liquidity budget, vesting, and anti-bot enforcement.
+          <ChartNoAxesColumnIncreasing className="size-8" />
+          <h2 className="mt-5 text-5xl font-black leading-none tracking-tight">Points first. Token after proof.</h2>
+          <p className="mt-5 text-lg leading-8 text-[#4f4436]">
+            AIRA in the game is not money. Real token access starts after snapshot, anti-bot filters, Jetton deployment, and liquidity on a TON DEX.
           </p>
         </div>
         <div className="grid gap-3">
-          {launchPlan.map(([step, title, text]) => (
-            <div key={step} className="grid grid-cols-[auto_1fr] gap-4 border border-white/10 bg-white/[0.025] p-4">
-              <span className="font-mono text-sm text-teal-200">{step}</span>
+          {tokenPlan.map(([title, text], index) => (
+            <div key={title} className="grid grid-cols-[auto_1fr] gap-4 border-2 border-[#15100a] bg-white p-4">
+              <span className="font-mono text-lg font-black text-[#ff7a45]">{String(index + 1).padStart(2, "0")}</span>
               <div>
-                <h3 className="font-medium text-white">{title}</h3>
-                <p className="mt-1 text-sm leading-6 text-slate-400">{text}</p>
+                <h3 className="text-xl font-black">{title}</h3>
+                <p className="mt-1 leading-6 text-[#6f6558]">{text}</p>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      <footer className="relative z-10 border-t border-white/10 px-5 py-8 sm:px-8">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 text-sm text-slate-500 md:flex-row md:items-center md:justify-between">
+      <section id="launch" className="relative z-10 bg-[#ffef7a]">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-8 lg:grid-cols-[0.75fr_1.25fr] lg:py-24">
+          <div>
+            <Trophy className="size-8" />
+            <h2 className="mt-5 text-5xl font-black leading-none tracking-tight">Ship the game fast. Keep the token honest.</h2>
+            <p className="mt-5 text-lg leading-8 text-[#4f4436]">
+              The viral Telegram loop can launch quickly. The claim must be transparent: public allocation, anti-bot rules, liquidity budget, and no fixed-profit promises.
+            </p>
+          </div>
+          <div className="grid gap-3">
+            {launchPlan.map(([step, title, text]) => (
+              <div key={step} className="grid grid-cols-[auto_1fr] gap-4 border-2 border-[#15100a] bg-[#fff7df] p-4">
+                <span className="font-mono text-lg font-black">{step}</span>
+                <div>
+                  <h3 className="text-xl font-black">{title}</h3>
+                  <p className="mt-1 leading-6 text-[#6f6558]">{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <footer className="relative z-10 border-t-2 border-[#15100a] bg-[#fff7df] px-5 py-8 sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 text-sm font-semibold text-[#6f6558] md:flex-row md:items-center md:justify-between">
           <p>InflairaAI is a prototype. It does not promise profit, token price, listing, or guaranteed exchange value.</p>
-          <div className="flex items-center gap-2 text-slate-400">
-            <ShieldCheck className="size-4 text-teal-200" />
+          <div className="flex items-center gap-2 text-[#15100a]">
+            <ShieldCheck className="size-4" />
             TON Jetton path
           </div>
         </div>
